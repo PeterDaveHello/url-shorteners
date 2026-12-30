@@ -6,12 +6,14 @@ on:
     paths:
       - 'list'
       - 'inactive'
+      - 'tests/nslookup'
       - '.github/workflows/tests.yml'
   pull_request:
     branches: [ main, master ]
     paths:
       - 'list'
       - 'inactive'
+      - 'tests/nslookup'
       - '.github/workflows/tests.yml'
 
 jobs:
