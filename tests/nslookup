@@ -18,16 +18,22 @@ done
 echo
 
 if [ "$(wc -l < "$failed_domain")" -gt "0" ]; then 
-    echo "Failed domain(s):" 1>&2
+    echo "Retrying failed domain(s):" 1>&2
     cat "$failed_domain" 1>&2
 
     echo 1>&2
 
+    still_failed=()
     for domain in $(cat "$failed_domain"); do
-        nslookup "$domain" 1>&2
+        nslookup -type=A "$domain" 1>&2 || still_failed+=("$domain")
     done
-    rm "$failed_domain"
-    exit 1
+
+    if (( ${#still_failed[@]} )); then
+        echo "Failed domain(s):" 1>&2
+        printf '%s\n' "${still_failed[@]}" 1>&2
+        rm "$failed_domain"
+        exit 1
+    fi
 fi
 
 rm "$failed_domain"
